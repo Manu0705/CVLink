@@ -1,0 +1,103 @@
+.landing-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+  
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  
+  .hero p {
+    font-size: 16px;
+    color: #6b7280;
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+  
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  
+  /* SECTIONS */
+  .section {
+    margin-top: 80px;
+  }
+  
+  .section h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  
+  /* ATS */
+  .ats-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 480px;
+  }
+  
+  .ats-card input {
+    display: block;
+    margin-bottom: 16px;
+  }
+  
+  .ats-result {
+    margin-top: 24px;
+  }
+  
+  .error {
+    color: #dc2626;
+    margin-top: 12px;
+  }
+  
+  /* ROLES */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  
+  .role-card {
+    cursor: pointer;
+    text-align: center;
+    padding: 24px;
+    font-weight: 500;
+    transition: transform 0.15s ease;
+  }
+  
+  .role-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .role-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  
+  /* Hover effect (already similar to footer) */
+  .role-card:hover {
+    color: #d4af37; /* gold */
+    border-color: #d4af37;
+  }
+  
+  /* Clicked / Active card */
+  .role-card.active {
+    color: #d4af37; /* gold */
+    border-color: #d4af37;
+    background-color: #fffaf0;
+  }
+  
+  

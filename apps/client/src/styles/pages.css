@@ -1,0 +1,76 @@
+/* Landing */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+  }
+  
+  .hero h1 {
+    font-size: 42px;
+    margin-bottom: var(--space-md);
+  }
+  
+  .hero p {
+    color: var(--muted);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .hero-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+  }
+  
+  /* Role Cards */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+  
+  .role-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  .role-card:hover {
+    transform: translateY(-4px);
+  }
+  
+  /* Resume Builder */
+  .builder {
+    max-width: 720px;
+    margin: auto;
+    padding: var(--space-xl);
+  }
+  
+  /* Download Page */
+  .download-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  
+  .auth-card {
+    max-width: 420px;
+    margin: 80px auto;
+    text-align: center;
+  }
+  
+  .auth-card h1 {
+    margin-bottom: 8px;
+  }
+  
+  .auth-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  
+  .auth-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  

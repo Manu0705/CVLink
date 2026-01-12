@@ -1,0 +1,23 @@
+{
+    "name": "cvlink",
+    "private": true,
+    "workspaces": [
+        "apps/client",
+        "apps/server"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev --workspace=apps/server\" \"npm run dev --workspace=apps/client\"",
+        "build": "npm run build --workspace=apps/client",
+        "start": "npm run start --workspace=apps/server"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^17.2.3",
+        "express": "^5.2.1",
+        "multer": "^2.0.2",
+        "openai": "^6.16.0"
+    }
+}
