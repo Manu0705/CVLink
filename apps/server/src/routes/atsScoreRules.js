@@ -24,7 +24,7 @@ router.post("/ats-score", upload.single("resume"), async (req, res) => {
     }
 
     const data = await pdf(req.file.buffer);
-    const text = data.text.toLowerCase();
+    const text = (data.text || "").toLowerCase();
 
     let matched = 0;
     KEYWORDS.forEach((kw) => {
@@ -39,6 +39,7 @@ router.post("/ats-score", upload.single("resume"), async (req, res) => {
       totalKeywords: KEYWORDS.length
     });
   } catch (err) {
+    console.error("ATS RULES ERROR:", err);
     res.status(500).json({ error: "Failed to parse resume" });
   }
 });

@@ -30,7 +30,6 @@ app.get("/health", (req, res) => {
 });
 
 /* -------------------- Placeholder API -------------------- */
-// These will be replaced step-by-step
 app.get("/api", (req, res) => {
   res.json({ message: "API is running 🚀" });
 });

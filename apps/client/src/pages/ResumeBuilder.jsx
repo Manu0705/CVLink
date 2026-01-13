@@ -73,7 +73,7 @@ export default function ResumeBuilder() {
           <input
             type="file"
             accept=".pdf"
-            onChange={(e) => setResume(e.target.files[0])}
+            onChange={(e) => setResume(e.target.files?.[0] ?? null)}
           />
         </div>
 
@@ -98,9 +98,7 @@ export default function ResumeBuilder() {
         <section className="rb-results">
           <h2>Optimized Resume</h2>
 
-          <pre className="rb-output">
-            {optimizedResume}
-          </pre>
+          <pre className="rb-output">{optimizedResume}</pre>
 
           {linkedinSuggestions.length > 0 && (
             <>
@@ -113,9 +111,7 @@ export default function ResumeBuilder() {
             </>
           )}
 
-          <Button onClick={() => navigate("/download")}>
-            Continue to Download
-          </Button>
+          <Button onClick={() => navigate("/download")}>Continue to Download</Button>
         </section>
       )}
     </main>

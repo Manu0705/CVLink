@@ -18,27 +18,29 @@ router.post("/optimize-resume", upload.single("resume"), async (req, res) => {
 
     const linkedinUrl = req.body.linkedinUrl || "";
 
-    // 1️⃣ Extract PDF text
+    // 1) Extract PDF text
     const data = await pdf(req.file.buffer);
-    const resumeText = data.text.trim();
+    const resumeText = (data.text || "").trim();
 
     if (!resumeText) {
       return res.status(400).json({ error: "PDF has no extractable text" });
     }
 
-    // 2️⃣ Build prompt for OpenAI
+    // 2) Build prompt for OpenAI
     const prompt = `
-      You are an expert resume and LinkedIn optimizer.
-      Given the following resume text, optimize it for ATS and readability.
-      Also provide LinkedIn profile improvement suggestions.
-      Respond in JSON:
-      {
-        "optimizedResume": "<enhanced resume text>",
-        "linkedInSuggestions": ["suggestion1", "suggestion2"]
-      }
-      Resume:
-      ${resumeText}
-      LinkedIn URL: ${linkedinUrl}
+You are an expert resume and LinkedIn optimizer.
+Given the following resume text, optimize it for ATS and readability.
+Also provide LinkedIn profile improvement suggestions.
+Respond in JSON ONLY like:
+{
+  "optimizedResume": "<enhanced resume text>",
+  "linkedInSuggestions": ["suggestion1", "suggestion2"]
+}
+
+Resume:
+${resumeText}
+
+LinkedIn URL: ${linkedinUrl}
     `;
 
     const completion = await openai.chat.completions.create({
@@ -47,33 +49,35 @@ router.post("/optimize-resume", upload.single("resume"), async (req, res) => {
       temperature: 0.3
     });
 
-    let aiResponse = completion.choices[0]?.message?.content || "";
+    let aiResponseText = completion.choices?.[0]?.message?.content ?? "";
 
-    // Safe JSON parsing
+    // Try parse JSON; if fails, extract object substring and parse
+    let parsed = null;
     try {
-      aiResponse = JSON.parse(aiResponse);
-    } catch {
-      const match = aiResponse.match(/\{.*\}/s);
+      parsed = JSON.parse(aiResponseText);
+    } catch (err) {
+      const match = aiResponseText.match(/\{[\s\S]*\}/);
       if (match) {
         try {
-          aiResponse = JSON.parse(match[0]);
-        } catch {
-          aiResponse = {};
+          parsed = JSON.parse(match[0]);
+        } catch (err2) {
+          console.error("Failed to parse JSON substring from OpenAI response", err2);
+          parsed = null;
         }
       } else {
-        aiResponse = {};
+        parsed = null;
       }
     }
 
     const safeResponse = {
-      optimizedResume: aiResponse.optimizedResume || resumeText,
-      linkedInSuggestions: aiResponse.linkedInSuggestions || []
+      optimizedResume: parsed?.optimizedResume ?? resumeText,
+      linkedInSuggestions: Array.isArray(parsed?.linkedInSuggestions) ? parsed.linkedInSuggestions : []
     };
 
     res.json(safeResponse);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Failed to optimize resume" });
+    console.error("OPTIMIZE RESUME ERROR:", err);
+    res.status(500).json({ error: "Failed to optimize resume", details: err?.message ?? String(err) });
   }
 });
 

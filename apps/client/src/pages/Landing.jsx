@@ -18,7 +18,6 @@ export default function Landing() {
 
   const [activeRole, setActiveRole] = useState(null);
 
-
   const calculateATSAI = async () => {
     if (!file) return;
 
@@ -56,29 +55,11 @@ export default function Landing() {
     <main className="landing-container">
       {/* HERO */}
       <section className="hero">
-        <h1>
-          AI-Powered Resume & LinkedIn Optimization
-        </h1>
+        <h1>AI-Powered Resume & LinkedIn Optimization</h1>
         <p>
           Built for professionals with 3+ years of experience to beat ATS
           systems and land more interviews.
         </p>
-
-        {/* <div className="hero-actions">
-          <button
-            className="primary-btn"
-            onClick={() => navigate("/resume-builder")}
-          >
-            Get Started
-          </button>
-
-          <button
-            className="login-btn"
-            onClick={() => navigate("/login")}
-          >
-            Login
-          </button>
-        </div> */}
       </section>
 
       {/* ATS SCORE */}
@@ -89,7 +70,7 @@ export default function Landing() {
           <input
             type="file"
             accept=".pdf"
-            onChange={(e) => setFile(e.target.files[0])}
+            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
 
           <button
@@ -122,9 +103,8 @@ export default function Landing() {
       </section>
 
       {/* ROLES */}
-      {/* <section className="section" href="#">
+      <section className="section" href="#">
         <h2>Job Role-Specific Optimization</h2>
-
         <div className="login-btn role-grid">
           {[
             "Software Engineer",
@@ -135,42 +115,17 @@ export default function Landing() {
           ].map((role) => (
             <Card
               key={role}
-              className="role-card"
-              href="#"
-              onClick={() =>
-                navigate("/resume-builder", { state: { role } })
-              }
+              className={`role-card ${activeRole === role ? "active" : ""}`}
+              onClick={() => {
+                setActiveRole(role);
+                navigate("/resume-builder", { state: { role } });
+              }}
             >
               {role}
             </Card>
           ))}
-        </div> */}
-
-<section className="section" href="#">
- <h2>Job Role-Specific Optimization</h2>
-        <div className="login-btn role-grid">
-  {[
-    "Software Engineer",
-    "Data Scientist",
-    "QA Engineer",
-    "Teacher",
-    "Other Roles"
-  ].map((role) => (
-    <Card
-      key={role}
-      className={`role-card ${activeRole === role ? "active" : ""}`}
-      onClick={() => {
-        setActiveRole(role);
-        navigate("/resume-builder", { state: { role } });
-      }}
-    >
-      {role}
-    </Card>
-  ))}
-</div>
-</section>
-
-      {/* </section> */}
+        </div>
+      </section>
     </main>
   );
 }
